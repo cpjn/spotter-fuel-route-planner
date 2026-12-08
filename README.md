@@ -142,6 +142,20 @@ above source it into the shell. Replace the placeholder contact User-Agent
 before using the public Nominatim service. For deployment, provide a unique
 `SECRET_KEY`, set `DEBUG=false`, and configure restrictive `ALLOWED_HOSTS`.
 
+The supported environment values are listed in `.env.example`:
+
+| Variable | Purpose |
+|---|---|
+| `DEBUG` | Enable Django debug mode locally; use `false` for deployment. |
+| `SECRET_KEY` | Django secret; replace the example value before deployment. |
+| `ALLOWED_HOSTS` | Comma-separated allowed host names. |
+| `FUEL_PRICE_CSV` | Path to the supplied fuel-price data. |
+| `CITY_COORDINATES_CSV` | Path to the generated Census representative-point data. |
+| `GEOCODER_URL` | Nominatim-compatible geocoder endpoint. |
+| `GEOCODER_USER_AGENT` | Identifies this app; enter your genuine contact URL or email. |
+| `ROUTER_URL` | OSRM-compatible routing endpoint. |
+| `ROUTER_USER_AGENT` | Identifies this app to the routing service. |
+
 ## API
 
 `POST /api/route-plan/`
@@ -152,6 +166,82 @@ Request:
 {
   "start": "Dallas, TX",
   "finish": "Los Angeles, CA"
+}
+```
+
+Example response excerpt (deterministic mocked fixture for `Start` to `Finish`;
+not a live route or a response to the Dallas-to-Los-Angeles request above):
+
+```json
+{
+  "route": {
+    "distance_miles": 700.0,
+    "geometry": {
+      "type": "LineString",
+      "coordinates": [[-97.0, 32.0], [-96.0, 32.0]]
+    }
+  },
+  "fuel_plan": {
+    "fuel_economy_mpg": 10.0,
+    "maximum_range_miles": 500.0,
+    "tank_capacity_gallons": 50.0,
+    "starting_fuel_gallons": 50.0,
+    "starting_fuel_cost_usd": null,
+    "route_fuel_consumption_gallons": 70.0,
+    "gallons_purchased_after_departure": "20.000",
+    "en_route_purchase_cost_usd": "60.00",
+    "ending_fuel_gallons": 0.0,
+    "total_trip_fuel_expenditure_usd": null,
+    "stops": [
+      {
+        "sequence": 1,
+        "miles_from_start": 350.0,
+        "fuel_price_record": {
+          "opis_id": "midpoint",
+          "name": "Station midpoint",
+          "city": "Test City",
+          "state": "TX"
+        },
+        "candidate_location": {
+          "coordinates": [-96.5, 32.0],
+          "coordinate_source": "census_place_representative_point",
+          "is_actual_station_coordinate": false
+        },
+        "price_per_gallon_usd": "3.00",
+        "gallons_to_add": "20.000",
+        "estimated_cost_usd": "60.00"
+      }
+    ]
+  },
+  "map": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [[-97.0, 32.0], [-96.0, 32.0]]
+        },
+        "properties": {
+          "kind": "route",
+          "route_source": "OSRM"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [-96.5, 32.0]
+        },
+        "properties": {
+          "kind": "approximate_fuel_candidate",
+          "is_actual_station_coordinate": false
+        }
+      }
+    ],
+    "attribution": "Route calculated by OSRM using © OpenStreetMap contributors; approximate city points from the U.S. Census Bureau Gazetteer"
+  },
+  "external_api_calls": 3
 }
 ```
 
