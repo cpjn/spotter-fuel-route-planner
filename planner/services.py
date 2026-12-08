@@ -74,6 +74,8 @@ class RoutePlanningService:
                     "kind": "route",
                     "attribution": "© OpenStreetMap contributors",
                     "attribution_url": "https://www.openstreetmap.org/copyright",
+                    "route_source": "OSRM",
+                    "route_source_url": "https://project-osrm.org/",
                 },
             }
         ]
@@ -169,10 +171,11 @@ class RoutePlanningService:
                 "type": "FeatureCollection",
                 "features": map_features,
                 "attribution": (
-                    "Route © OpenStreetMap contributors; approximate city points "
-                    "from the U.S. Census Bureau Gazetteer"
+                    "Route calculated by OSRM using © OpenStreetMap contributors; "
+                    "approximate city points from the U.S. Census Bureau Gazetteer"
                 ),
                 "attribution_urls": [
+                    "https://project-osrm.org/",
                     "https://www.openstreetmap.org/copyright",
                     (
                         "https://www.census.gov/geographies/reference-files/"

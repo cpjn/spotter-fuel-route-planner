@@ -573,6 +573,9 @@ class RoutePlanServiceTests(SimpleTestCase):
         self.assertEqual(result["fuel_plan"]["route_fuel_consumption_gallons"], 70.0)
         self.assertEqual(result["fuel_plan"]["ending_fuel_gallons"], 0)
         self.assertEqual(len(result["map"]["features"]), 2)
+        route_properties = result["map"]["features"][0]["properties"]
+        self.assertEqual(route_properties["route_source"], "OSRM")
+        self.assertIn("OSRM", result["map"]["attribution"])
         self.assertEqual(result["performance"]["database_queries"], 0)
         self.assertEqual(result["performance"]["external_api_latency_ms"], 25.0)
 

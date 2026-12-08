@@ -80,8 +80,9 @@ and run:
   process when using the public service. Multi-process deployments require a
   shared cache and distributed limiter/proxy. Configure provider URLs and
   identify the app with a contact in `GEOCODER_USER_AGENT`.
-- The response includes OpenStreetMap and Census attribution metadata. Any
-  client that renders the map must display it as appropriate.
+- The response includes OSRM route-source, OpenStreetMap data, and Census
+  attribution metadata. Any client that renders the map must display it as
+  appropriate.
 
 ## Fuel-stop algorithm
 
@@ -205,12 +206,12 @@ production-performance guarantees.
 
 One recorded run on Python 3.12.16 / Django 6.1.4 used 5 ms mocked latency per
 external call, 3 timing iterations, 8 workers, and synthetic 1,000/10,000-point
-datasets. The cold 10,000-point request took 128.124 ms and made 3 external
-calls (3 cache misses); the cached request took 90.453 ms and made 0 calls
-(3 cache hits). Eight concurrent cold requests took 728.264 ms and coalesced
-to 3 external calls total. Across three concurrent runs, median was 737.114 ms
-and p95 was 781.512 ms. Synthetic candidate planning medians were 26.274 ms
-(1,000) and 120.081 ms (10,000); the mocked 502 failure path had a 0.525 ms
+datasets. The cold 10,000-point request took 132.824 ms and made 3 external
+calls (3 cache misses); the cached request took 94.414 ms and made 0 calls
+(3 cache hits). Eight concurrent cold requests took 863.999 ms and coalesced
+to 3 external calls total. Across three concurrent runs, median was 737.663 ms
+and p95 was 809.672 ms. Synthetic candidate planning medians were 28.755 ms
+(1,000) and 134.631 ms (10,000); the mocked 502 failure path had a 0.887 ms
 median. These are measurements from one run, not service-level guarantees.
 
 ## Loom outline (5 minutes maximum)
